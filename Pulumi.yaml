@@ -1,0 +1,9 @@
+name: pulumi-aks-gitops
+description: AKS with workload identity and Argo CD (Pulumi); an Ollama model server deployed from Git (Argo CD).
+runtime:
+  name: nodejs
+  options:
+    # The program is compiled with `npm run build`; Pulumi runs the JavaScript output.
+    typescript: false
+    packagemanager: npm
+main: dist/src/index.js

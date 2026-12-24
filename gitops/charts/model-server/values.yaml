@@ -1,0 +1,32 @@
+# Changes to this file are deployments: commit, push, and Argo CD syncs them.
+
+replicaCount: 1
+
+image:
+  repository: ollama/ollama
+  tag: "0.40.25"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  # Must match the subject of the federated credential Pulumi creates:
+  # system:serviceaccount:<workload namespace>:<this name>
+  name: model-server
+
+workloadIdentity:
+  # Client ID of the user-assigned managed identity. Pulumi passes it in through
+  # the Argo CD Application; rendering fails while it is empty.
+  clientId: ""
+
+service:
+  port: 11434
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 2Gi
+  limits:
+    memory: 6Gi
+
+# Models are pulled at runtime into an emptyDir, so a restarted pod pulls again.
+modelStorage:
+  sizeLimit: 10Gi

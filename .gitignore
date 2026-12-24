@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+# Stack files hold your own subscription's settings and encrypted secrets.
+Pulumi.*.yaml

@@ -1,0 +1,7 @@
+apiVersion: v2
+name: model-server
+description: Ollama model server for MyCompany's AI platform, deployed by Argo CD from Git.
+type: application
+version: 0.1.0
+appVersion: "0.40.25"
+kubeVersion: ">=1.25.0-0"

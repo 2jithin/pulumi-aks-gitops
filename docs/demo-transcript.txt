@@ -1,0 +1,32 @@
+GitOps change and revert, rendered with helm template
+(rendered evidence, not a live rollout: no cluster is involved)
+chart gitops/charts/model-server, release model-server, namespace model-serving
+
+[1] baseline  rendered 3 objects, sha256 5f8f71cc37b0b7c0
+    ServiceAccount/model-server  Service/model-server  Deployment/model-server
+
+[2] edit      scale the model server from 1 to 2 replicas
+--- a/gitops/charts/model-server/values.yaml
++++ b/gitops/charts/model-server/values.yaml
+@@ -1,5 +1,5 @@
+ # Changes to this file are deployments: commit, push, and Argo CD syncs them.
+ 
+-replicaCount: 1
++replicaCount: 2
+ 
+ image:
+    rendered sha256 7ff97ee3e65106ac; rendered manifest diff:
+--- rendered/baseline.yaml
++++ rendered/changed.yaml
+@@ -55,5 +55,5 @@
+     helm.sh/chart: model-server-0.1.0
+ spec:
+-  replicas: 1
++  replicas: 2
+   selector:
+     matchLabels:
+
+[3] revert    restore the original values file
+    rendered sha256 5f8f71cc37b0b7c0
+
+revert renders byte-identical to baseline: yes

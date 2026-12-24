@@ -1,0 +1,28 @@
+{
+  "name": "pulumi-aks-gitops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pulumi (TypeScript) builds AKS with workload identity and Argo CD; Argo CD deploys an Ollama model server from Git. Tested offline with Pulumi mocks and helm template.",
+  "license": "MIT",
+  "author": "jithin c",
+  "main": "dist/src/index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "demo": "npm run build && node dist/scripts/gitops-change-demo.js"
+  },
+  "dependencies": {
+    "@pulumi/azure-native": "^3.32.2",
+    "@pulumi/kubernetes": "^4.35.2",
+    "@pulumi/pulumi": "^3.282.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "diff": "^9.0.0",
+    "typescript": "~5.9.3",
+    "yaml": "^2.9.1"
+  }
+}
